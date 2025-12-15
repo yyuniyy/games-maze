@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>かわいい迷路ランナー</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="title">
+        <div class="badge">Cute Maze Runner</div>
+        <h1>かわいい迷路ランナー</h1>
+        <p class="sub">
+          いつもBGM♪／Lv選択可／滑らか移動／通過ルートが色変化／クリアで演出＋次Lv
+        </p>
+      </div>
+
+      <div class="hud">
+        <div class="pill" id="levelView">Lv.1 (21×21)</div>
+        <div class="pill timer" id="timer">00:00.000</div>
+
+        <div class="controls">
+          <label class="selectWrap" title="ステージLvを選択">
+            <span>Lv</span>
+            <select id="levelSelect" aria-label="ステージレベル選択"></select>
+          </label>
+
+          <button class="btn primary" id="loadBtn" type="button">LOAD</button>
+          <button class="btn" id="startBtn" type="button">START</button>
+          <button class="btn danger" id="resetBtn" type="button">RESET</button>
+          <button class="btn" id="bgmBtn" type="button" aria-pressed="true">BGM: ON</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="stage" id="stage">
+        <canvas id="c"></canvas>
+        <canvas id="fx" class="fx"></canvas>
+
+        <div class="sticker s1">🍓</div>
+        <div class="sticker s2">🧸</div>
+        <div class="sticker s3">🌸</div>
+
+        <div class="overlay" id="overlay" aria-live="polite">
+          <div class="card">
+            <div class="big">CLEAR!</div>
+            <p class="sub" id="clearTime">Time: --</p>
+            <div class="overlayBtns">
+              <button class="btn primary" id="nextBtn" type="button">次のLvへ</button>
+              <button class="btn" id="replayBtn" type="button">同じLvでもう一回</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <h2>操作</h2>
+        <p>
+          PC：矢印キー／WASD<br/>
+          スマホ：下の矢印ボタン（押しっぱなし可）<br/>
+          ※BGMはブラウザ制約上、最初の操作（START/LOAD/矢印）後に確実に再生が始まります。
+        </p>
+
+        <div class="dpad" aria-label="方向キー">
+          <div class="blank"></div>
+          <button data-dir="U" aria-label="上">▲</button>
+          <div class="blank"></div>
+
+          <button data-dir="L" aria-label="左">◀</button>
+          <button data-dir="D" aria-label="下">▼</button>
+          <button data-dir="R" aria-label="右">▶</button>
+        </div>
+
+        <h2>ルール</h2>
+        <p>
+          ・通過したセルは色が変わります。<br/>
+          ・RESET：タイマー初期化／スタートへ戻る／通過色リセット／迷路再生成。<br/>
+          ・LOAD：選択Lvの迷路に切り替えます。<br/>
+          ・クリアで派手演出＋サウンド、次Lvに進めます。
+        </p>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      <span>Tip: Lvが高いほど迷路サイズが増えて難しくなります。</span>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
